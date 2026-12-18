@@ -5,6 +5,13 @@ model:
   param_dependent_bkg: false
   # Shape discriminant
   input_file_pattern: ${ERA}/ggF_DNN_HH/ggF_DNN_HH.root
+# The HH physics model of the limit (NonResonantLimitsTask): r is the HH signal strength at
+# the SM couplings, and the coupling samples enter through the model's interpolation. Its
+# basis is ggF kl 1, 2.45, 5 and the six VBF points (1,1,1), (1,0,1), (-0.012,0.030,10.2),
+# (-1.21,1.94,-0.94), (2.12,3.87,-5.96), (-1.83,3.57,-3.39); dhi drops the other signals of
+# the card before the fit. A process matches a sample by its label prefix, so the names below
+# spell the couplings as the model does (C2V_0p030, CV_m2p12). Temporary: to move to CWS.
+hh_model: dhi.models.hh_model_NNLOFix_13p6.model_default
 eras:
   - Run3_2022EE
 channels:
@@ -50,10 +57,14 @@ processes:
   - process: qqHH_CV_1p74_C2V_1p37_kl_14p4_13p6TeV_hbbhtt
     hist_name: VBFHHto2B2Tau_1p74_1p37_14p4
     is_signal: true
-  - process: qqHH_CV_2p12_C2V_3p87_kl_m5p96_13p6TeV_hbbhtt
+  # The sample has CV = +2.12 (its dataset is VBFHHto2B2Tau_CV_2p12_...), but the HH model of
+  # the dhi fork (inference/) labels it qqHH_CV_m2p12_..., and dhi matches a process by that
+  # label. Named as the model labels it for now; this labeling mismatch will be fixed when
+  # using the CWS submodule.
+  - process: qqHH_CV_m2p12_C2V_3p87_kl_m5p96_13p6TeV_hbbhtt
     hist_name: VBFHHto2B2Tau_2p12_3p87_m5p96
     is_signal: true
-  - process: qqHH_CV_m0p012_C2V_0p03_kl_10p2_13p6TeV_hbbhtt
+  - process: qqHH_CV_m0p012_C2V_0p030_kl_10p2_13p6TeV_hbbhtt
     hist_name: VBFHHto2B2Tau_m0p012_0p030_10p2
     is_signal: true
   - process: qqHH_CV_m0p758_C2V_1p44_kl_m19p3_13p6TeV_hbbhtt
@@ -105,6 +116,11 @@ processes:
   - process: VH
     allow_zero_integral: True
     allow_negative_bins_within_error: True
+  # QCD is estimated from data minus the other backgrounds in the sidebands, so in a sparse
+  # bin it can come out negative overall, where there is no QCD to speak of. With
+  # allow_negative_integral it then enters that bin empty, with a warning, instead of failing
+  # the datacard step (StatInference never writes a negative template: combine would read it
+  # flipped in sign).
   - process: QCD
     allow_zero_integral: True
     allow_negative_integral: True
@@ -123,6 +139,7 @@ uncertainties:
     type: lnN
     eras:
       - Run3_2023
+      - Run3_2023BPix
     value: 0.0127
   - name: lumi_3
     type: lnN

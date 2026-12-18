@@ -300,9 +300,30 @@ custom_CI_Background_DY:
 custom_CI_Signal:
   name: "custom for CI and test purposes"
   color: "kAzure+10"
-  # The HLepRare skims of the other ggF HH samples of this era carry no LHE or parton-shower weights.
+  # The samples of the HH model the CI limit uses (dhi hh_model_NNLOFix_13p6:model_default):
+  # ggF kl 1, 2.45, 5 and its six VBF points, one process each. The _LHEweights ggF samples
+  # are used where they exist, for their theory weights; the others have them disabled in
+  # datasets.yaml. Selected as a whole by --process custom_CI_Signal.
+  is_meta_process: true
+  meta_setup:
+    dataset_name_pattern: ^(GluGlutoHHto2B2Tau|VBFHHto2B2Tau)_(?:kl|CV)_([a-zA-Z0-9]+)_(?:kt|C2V)_([a-zA-Z0-9]+)_(?:c2|C3)_([a-zA-Z0-9]+)(?:_LHEweights|_fixedTauDecays)?$
+    parameters: [ mode, p1, p2, p3 ]
+    process_name: custom_CI_Signal_${mode}_${p1}_${p2}_${p3}
+    name_pattern: CI ${mode} ${p1} ${p2} ${p3}
+    to_plot:
+      - [ GluGlutoHHto2B2Tau, 1p00, 1p00, 0p00 ]
+    plot_color: [ "kAzure+10" ]
   datasets:
+    - GluGlutoHHto2B2Tau_kl_1p00_kt_1p00_c2_0p00
     - GluGlutoHHto2B2Tau_kl_2p45_kt_1p00_c2_0p00_LHEweights
+    - GluGlutoHHto2B2Tau_kl_5p00_kt_1p00_c2_0p00
+    - VBFHHto2B2Tau_CV_1_C2V_1_C3_1_fixedTauDecays
+    - VBFHHto2B2Tau_CV_1_C2V_0_C3_1_fixedTauDecays
+    - VBFHHto2B2Tau_CV_m0p012_C2V_0p030_C3_10p2_fixedTauDecays
+    - VBFHHto2B2Tau_CV_m1p21_C2V_1p94_C3_m0p94_fixedTauDecays
+    - VBFHHto2B2Tau_CV_2p12_C2V_3p87_C3_m5p96_fixedTauDecays
+    - VBFHHto2B2Tau_CV_m1p83_C2V_3p57_C3_m3p39_fixedTauDecays
+
 
 custom_CI_Data:
   name: "CI -- Data"

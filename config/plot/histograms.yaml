@@ -1031,6 +1031,9 @@ ggF_DNN_HH:
   use_log_y: False
   max_y_sf: 1.8
   divide_by_bin_width: False
+  # The fit discriminant of the non-resonant datacards: no data above 0.5 in the signal
+  # region (OS_Iso); the QCD regions keep their data.
+  blind_ranges: { OS_Iso: [ 0.5, 1.0 ], other: [ ] }
 
 ggF_DNN_TT:
   x_bins: "100|0:1"

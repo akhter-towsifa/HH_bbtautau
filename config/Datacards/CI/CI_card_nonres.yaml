@@ -1,17 +1,21 @@
 # The CI card (CI in ci_custom.yaml): the non-resonant card's structure on the CI sample set,
 # so the integration pipeline runs histograms -> datacards -> limits.
 #
-# Same model, discriminant and channels as ../hh_bbtautau_run3_nonres.yaml, and its res2b
-# category, but the processes of the CI physics model (TestModel in config/phys_models.yaml)
-# and one bin per channel and category: at --test statistics anything finer is empty or
-# negative.
+# Same model, HH physics model, discriminant and channels as ../hh_bbtautau_run3_nonres.yaml,
+# and its res2b category, but the processes of the CI physics model (TestModel in
+# config/phys_models.yaml) and one bin per channel and category: at --test statistics anything
+# finer is empty or negative.
 analysis: hh_bbtautau
 type: nonresonant
 model:
   parameters: [ ]
   param_dependent_bkg: false
   input_file_pattern: ${ERA}/ggF_DNN_HH/ggF_DNN_HH.root
-# the eras the integration pipeline runs (HH_bbtautau_eras in the trigger's variables)
+# The HH physics model of the limit, as in ../hh_bbtautau_run3_nonres.yaml; the signals below
+# are exactly its basis.
+hh_model: dhi.models.hh_model_NNLOFix_13p6.model_default
+# the eras built to limits; the integration pipeline runs more (HH_bbtautau_eras), which only
+# need to include these
 eras:
   - Run3_2022
   - Run3_2022EE
@@ -37,6 +41,10 @@ keep_all_signal_hypothesis_into_single_datacard: true
 # channel x category whose Asimov data is empty (see data_obs below) has no background, which
 # combine refuses otherwise.
 allow_no_background: true
+# The few events can also leave combine's fit unfinished, or its limit at the upper end of
+# its search (Run3_2022, Run3_2023, Run3_2023BPix so far): NonResonantLimitsTask records
+# such limits as null instead of failing. The CI limit is not meant to be meaningful.
+allow_incomplete_limits: true
 processes:
   # The Asimov data is the sum of the backgrounds, which at --test 1000 can be empty in a
   # channel x category of some era (tauTau/res2b in Run3_2023 and Run3_2023BPix: no CI
@@ -46,9 +54,63 @@ processes:
     is_data: true
     is_asimov_data: true
     allow_zero_integral: true
-  # the CI signal sample (GluGlutoHHto2B2Tau kl=0); may be empty in a category at --test
-  # statistics, and the category is then left without signal
-  - process: custom_CI_Signal
+  # The CI signal processes (custom_CI_Signal, a meta-process in config/<era>/processes.yaml):
+  # the nine samples of the HH model below, named as the model labels them. Any of them may be
+  # empty in a category at --test statistics, and the category is then left without it.
+  - process: ggHH_kl_1_kt_1_13p6TeV_hbbhtt
+    hist_name: custom_CI_Signal_GluGlutoHHto2B2Tau_1p00_1p00_0p00
+    is_signal: true
+    allow_zero_integral: true
+    allow_negative_bins_within_error: true
+    max_n_sigma_for_negative_bins: 2
+  - process: ggHH_kl_2p45_kt_1_13p6TeV_hbbhtt
+    hist_name: custom_CI_Signal_GluGlutoHHto2B2Tau_2p45_1p00_0p00
+    is_signal: true
+    allow_zero_integral: true
+    allow_negative_bins_within_error: true
+    max_n_sigma_for_negative_bins: 2
+  - process: ggHH_kl_5_kt_1_13p6TeV_hbbhtt
+    hist_name: custom_CI_Signal_GluGlutoHHto2B2Tau_5p00_1p00_0p00
+    is_signal: true
+    allow_zero_integral: true
+    allow_negative_bins_within_error: true
+    max_n_sigma_for_negative_bins: 2
+  - process: qqHH_CV_1_C2V_1_kl_1_13p6TeV_hbbhtt
+    hist_name: custom_CI_Signal_VBFHHto2B2Tau_1_1_1
+    is_signal: true
+    allow_zero_integral: true
+    allow_negative_bins_within_error: true
+    max_n_sigma_for_negative_bins: 2
+  - process: qqHH_CV_1_C2V_0_kl_1_13p6TeV_hbbhtt
+    hist_name: custom_CI_Signal_VBFHHto2B2Tau_1_0_1
+    is_signal: true
+    allow_zero_integral: true
+    allow_negative_bins_within_error: true
+    max_n_sigma_for_negative_bins: 2
+  - process: qqHH_CV_m0p012_C2V_0p030_kl_10p2_13p6TeV_hbbhtt
+    hist_name: custom_CI_Signal_VBFHHto2B2Tau_m0p012_0p030_10p2
+    is_signal: true
+    allow_zero_integral: true
+    allow_negative_bins_within_error: true
+    max_n_sigma_for_negative_bins: 2
+  - process: qqHH_CV_m1p21_C2V_1p94_kl_m0p94_13p6TeV_hbbhtt
+    hist_name: custom_CI_Signal_VBFHHto2B2Tau_m1p21_1p94_m0p94
+    is_signal: true
+    allow_zero_integral: true
+    allow_negative_bins_within_error: true
+    max_n_sigma_for_negative_bins: 2
+  # The sample has CV = +2.12 (its dataset is VBFHHto2B2Tau_CV_2p12_...), but the HH model of
+  # the dhi fork (inference/) labels it qqHH_CV_m2p12_..., and dhi matches a process by that
+  # label. Named as the model labels it for now; this labeling mismatch will be fixed when
+  # using the CWS submodule.
+  - process: qqHH_CV_m2p12_C2V_3p87_kl_m5p96_13p6TeV_hbbhtt
+    hist_name: custom_CI_Signal_VBFHHto2B2Tau_2p12_3p87_m5p96
+    is_signal: true
+    allow_zero_integral: true
+    allow_negative_bins_within_error: true
+    max_n_sigma_for_negative_bins: 2
+  - process: qqHH_CV_m1p83_C2V_3p57_kl_m3p39_13p6TeV_hbbhtt
+    hist_name: custom_CI_Signal_VBFHHto2B2Tau_m1p83_3p57_m3p39
     is_signal: true
     allow_zero_integral: true
     allow_negative_bins_within_error: true
@@ -57,7 +119,8 @@ processes:
     allow_zero_integral: true
     allow_negative_bins_within_error: true
     max_n_sigma_for_negative_bins: 2
-  # amc@NLO: its negative weights need not cancel at --test 1000
+  # amc@NLO: its negative weights need not cancel at --test 1000; a bin where DY comes out
+  # negative overall gets DY empty (allow_negative_integral), with a warning
   - process: custom_CI_Background_DY
     allow_zero_integral: true
     allow_negative_integral: true

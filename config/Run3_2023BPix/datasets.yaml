@@ -234,6 +234,10 @@ GluGlutoHHto2B2Tau_kl_1p00_kt_1p00_c2_0p00:
   mass: 125
   spin: 0
   crossSection: GluGlutoHHto2B2Tau_kl_1p00_kt_1p00_c2_0p00
+  # The HLepRare skim carries no theory weights: LHEPdfWeight and LHEScaleWeight are empty and
+  # PSWeight holds a single entry.
+  disabled_corrections:
+    HLepRare: [ pdf, qcd_scale, parton_shower ]
 GluGlutoHHto2B2Tau_kl_1p00_kt_1p00_c2_0p10:
   generator: powheg
   mass: 125
@@ -259,6 +263,10 @@ GluGlutoHHto2B2Tau_kl_2p45_kt_1p00_c2_0p00:
   mass: 125
   spin: 0
   crossSection: GluGlutoHHto2B2Tau_kl_2p45_kt_1p00_c2_0p00
+  # The HLepRare skim carries no theory weights: LHEPdfWeight and LHEScaleWeight are empty and
+  # PSWeight holds a single entry.
+  disabled_corrections:
+    HLepRare: [ pdf, qcd_scale, parton_shower ]
 GluGlutoHHto2B2Tau_kl_2p45_kt_1p00_c2_0p00_LHEweights:
   generator: powheg
   mass: 125
@@ -269,6 +277,10 @@ GluGlutoHHto2B2Tau_kl_5p00_kt_1p00_c2_0p00:
   mass: 125
   spin: 0
   crossSection: GluGlutoHHto2B2Tau_kl_5p00_kt_1p00_c2_0p00
+  # The HLepRare skim carries no theory weights: LHEPdfWeight and LHEScaleWeight are empty and
+  # PSWeight holds a single entry.
+  disabled_corrections:
+    HLepRare: [ pdf, qcd_scale, parton_shower ]
 VBFHHto2B2Tau_CV_1_C2V_0_C3_1_fixedTauDecays:
   generator: madgraph
   mass: 125
