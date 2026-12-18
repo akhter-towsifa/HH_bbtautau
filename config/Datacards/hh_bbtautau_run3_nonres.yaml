@@ -11,7 +11,12 @@ model:
 # (-1.21,1.94,-0.94), (2.12,3.87,-5.96), (-1.83,3.57,-3.39); dhi drops the other signals of
 # the card before the fit. A process matches a sample by its label prefix, so the names below
 # spell the couplings as the model does (C2V_0p030, CV_m2p12). Temporary: to move to CWS.
-hh_model: dhi.models.hh_model_NNLOFix_13p6.model_default
+# @noBRscaling@noHscaling: the kl dependence of the Higgs branching ratios and of single-H
+# production is left out. Both scale by exactly 1 at the point of this limit (kl = 1, frozen),
+# so r is unchanged; and combine's H->gamma gamma / Z gamma width formulas they build do not
+# load under the ROOT 6.40 of flaf_env (a repeated coupling leaves @13 undefined). A kl scan
+# would need them back.
+hh_model: dhi.models.hh_model_NNLOFix_13p6.model_default@noBRscaling@noHscaling
 eras:
   - Run3_2022EE
 channels:

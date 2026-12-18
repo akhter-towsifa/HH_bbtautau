@@ -116,8 +116,16 @@ dhi's (`MergeUpperLimits`, a one-point scan of `kl` at 1), with the HH physics m
 names in `hh_model`:
 
 ```yaml
-hh_model: dhi.models.hh_model_NNLOFix_13p6.model_default
+hh_model: dhi.models.hh_model_NNLOFix_13p6.model_default@noBRscaling@noHscaling
 ```
+
+The two options leave out the κλ dependence of the Higgs branching ratios and of single-H
+production. Both scale by exactly 1 at the point of this limit (κλ = 1, frozen), so `r` is
+unchanged, and combine's H→γγ / H→Zγ width formulas they would build do not load under the
+ROOT 6.40 of `flaf_env`. A κλ scan would need them back. dhi's HH model also needs combine's
+Higgs data tables: `NonResonantLimitsTask` points `COMBINE_SRC` at FLAF's own combine
+(`$FLAF_COMBINE_PATH`) when neither it nor `CMSSW_BASE` is set. That reaches the dhi commands
+of the `law run` itself (`--workflow local`), not dhi jobs on HTCondor.
 
 Its basis is ggF κλ = 1, 2.45, 5 and six VBF points; dhi drops the card's other five signals
 when it combines the datacards. This is the model of dhi as included here (`inference/`, the

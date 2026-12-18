@@ -11,9 +11,9 @@ model:
   parameters: [ ]
   param_dependent_bkg: false
   input_file_pattern: ${ERA}/ggF_DNN_HH/ggF_DNN_HH.root
-# The HH physics model of the limit, as in ../hh_bbtautau_run3_nonres.yaml; the signals below
-# are exactly its basis.
-hh_model: dhi.models.hh_model_NNLOFix_13p6.model_default
+# The HH physics model of the limit, as in ../hh_bbtautau_run3_nonres.yaml (see there for its
+# options); the signals below are exactly its basis.
+hh_model: dhi.models.hh_model_NNLOFix_13p6.model_default@noBRscaling@noHscaling
 # the eras built to limits; the integration pipeline runs more (HH_bbtautau_eras), which only
 # need to include these
 eras:
